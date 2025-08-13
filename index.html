@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrama VADER - Market Intelligence</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .flow-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(59, 130, 246, 0.5);
+            border-radius: 15px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .step:hover {
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2);
+        }
+        
+        .step-number {
+            background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-right: 2rem;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .step-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #e2e8f0;
+            margin-bottom: 0.5rem;
+        }
+        
+        .step-description {
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+        
+        .step-tech {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid #3b82f6;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            margin-top: 1rem;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: #bfdbfe;
+        }
+        
+        .arrow {
+            text-align: center;
+            font-size: 2rem;
+            color: #3b82f6;
+            margin: 1rem 0;
+        }
+        
+        .final-result {
+            background: rgba(16, 185, 129, 0.2);
+            border: 2px solid #10b981;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .final-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #6ee7b7;
+            margin-bottom: 1rem;
+        }
+        
+        .final-description {
+            color: #a7f3d0;
+            font-size: 1.1rem;
+        }
+        
+        .architecture-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .component {
+            background: rgba(139, 92, 246, 0.2);
+            border: 2px solid #8b5cf6;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .component-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .component-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #c4b5fd;
+            margin-bottom: 0.5rem;
+        }
+        
+        .component-description {
+            color: #a78bfa;
+            font-size: 0.9rem;
+        }
+        
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .timeline-item {
+            background: rgba(245, 158, 11, 0.2);
+            border: 2px solid #f59e0b;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .timeline-day {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #fbbf24;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-task {
+            color: #fed7aa;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">🤖 Implementação VADER - Diagrama Simples</h1>
+        
+        <div class="flow-diagram">
+            <!-- Passo 1 -->
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <div class="step-title">📥 Input: CNPJ da Empresa</div>
+                    <div class="step-description">
+                        Usuário clica no CNPJ de um prospect no sistema. 
+                        Sistema captura: CNPJ, Nome da Empresa, Cidade.
+                    </div>
+                    <div class="step-tech">
+                        Input: "12.345.678/0001-90", "Móveis Silva", "Novo Hamburgo"
+                    </div>
+                </div>
+            </div>
+            
+            <div class="arrow">⬇️</div>
+            
+            <!-- Passo 2 -->
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <div class="step-title">🔍 Busca Web: Coletar Textos</div>
+                    <div class="step-description">
+                        Sistema busca automaticamente em Google News, portais de notícias 
+                        e fontes públicas por informações sobre a empresa.
+                    </div>
+                    <div class="step-tech">
+                        APIs: Google Search + NewsAPI + Web Scraping
+                    </div>
+                </div>
+            </div>
+            
+            <div class="arrow">⬇️</div>
+            
+            <!-- Passo 3 -->
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <div class="step-title">🧠 VADER: Análise de Sentimentos</div>
+                    <div class="step-description">
+                        VADER processa cada texto encontrado, identifica palavras-chave de negócio 
+                        (inauguração, aporte, contratação) e calcula sentiment score.
+                    </div>
+                    <div class="step-tech">
+                        VADER + Business Keywords → Score de -1 a +1
+                    </div>
+                </div>
+            </div>
+            
+            <div class="arrow">⬇️</div>
+            
+            <!-- Passo 4 -->
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <div class="step-title">📊 Cálculo: Timing Score</div>
+                    <div class="step-description">
+                        Sistema combina sentiment score + insights de negócio + recência 
+                        das notícias para calcular o timing ideal de abordagem (0-100).
+                    </div>
+                    <div class="step-tech">
+                        Algorithm: Sentiment × 40% + Business × 35% + Recency × 25%
+                    </div>
+                </div>
+            </div>
+            
+            <div class="arrow">⬇️</div>
+            
+            <!-- Passo 5 -->
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <div class="step-title">📋 Output: Relatório Executivo</div>
+                    <div class="step-description">
+                        Sistema apresenta resultado final: timing score, recomendação de ação, 
+                        insights específicos e fontes das informações.
+                    </div>
+                    <div class="step-tech">
+                        UI: Score 85% → "CONTATO URGENTE" + Lista de insights
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="final-result">
+            <div class="final-title">🎯 Resultado Final</div>
+            <div class="final-description">
+                Vendedor sabe <strong>exatamente quando</strong> e <strong>por que</strong> abordar o cliente, 
+                baseado em dados reais e análise de IA
+            </div>
+        </div>
+        
+        <h2 style="text-align: center; margin: 3rem 0 2rem 0; color: #e2e8f0;">🏗️ Arquitetura de Componentes</h2>
+        
+        <div class="architecture-box">
+            <div class="component">
+                <div class="component-icon">🌐</div>
+                <div class="component-title">Web Mining</div>
+                <div class="component-description">
+                    Google Search API<br>
+                    NewsAPI<br>
+                    BrasilAPI (CNPJ)
+                </div>
+            </div>
+            
+            <div class="component">
+                <div class="component-icon">🤖</div>
+                <div class="component-title">VADER Engine</div>
+                <div class="component-description">
+                    Sentiment Analysis<br>
+                    Business Keywords<br>
+                    Portuguese Rules
+                </div>
+            </div>
+            
+            <div class="component">
+                <div class="component-icon">📊</div>
+                <div class="component-title">Business Logic</div>
+                <div class="component-description">
+                    Timing Calculator<br>
+                    Insight Generator<br>
+                    Recommendation AI
+                </div>
+            </div>
+            
+            <div class="component">
+                <div class="component-icon">💾</div>
+                <div class="component-title">Cache & DB</div>
+                <div class="component-description">
+                    Redis Cache (24h)<br>
+                    PostgreSQL<br>
+                    Rate Limiting
+                </div>
+            </div>
+        </div>
+        
+        <h2 style="text-align: center; margin: 3rem 0 2rem 0; color: #e2e8f0;">⏰ Timeline de Implementação</h2>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-day">Dia 1</div>
+                <div class="timeline-task">
+                    Setup VADER<br>
+                    Business Keywords
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-day">Dia 2</div>
+                <div class="timeline-task">
+                    API Integration<br>
+                    Text Processing
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-day">Dia 3</div>
+                <div class="timeline-task">
+                    Timing Algorithm<br>
+                    Business Logic
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-day">Dia 4</div>
+                <div class="timeline-task">
+                    Frontend Integration<br>
+                    UI Components
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-day">Dia 5</div>
+                <div class="timeline-task">
+                    Cache & Performance<br>
+                    Error Handling
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-day">Dia 6-7</div>
+                <div class="timeline-task">
+                    Testing & Polish<br>
+                    First Demo Ready
+                </div>
+            </div>
+        </div>
+        
+        <div style="background: rgba(59, 130, 246, 0.2); border: 2px solid #3b82f6; border-radius: 15px; padding: 2rem; margin-top: 3rem; text-align: center;">
+            <h3 style="color: #93c5fd; margin-bottom: 1rem;">💡 Resumo da Implementação</h3>
+            <p style="color: #bfdbfe; font-size: 1.1rem; margin: 0;">
+                <strong>1 semana</strong> para ter o sistema funcionando • 
+                <strong>R$ 0</strong> de custo mensal • 
+                <strong>&lt; 200ms</strong> de latência por análise
+            </p>
+        </div>
+    </div>
+</body>
+</html>
